@@ -1,0 +1,421 @@
+{
+  "name": "OrcaWecomCommand",
+  "manifest": {
+    "apiVersion": "v1",
+    "execution": {
+      "python": {
+        "attr": "OrcaWecomCommandPlugin",
+        "path": "main.py"
+      }
+    },
+    "kind": "Plugin",
+    "metadata": {
+      "author": "cxm",
+      "compatibility": {
+        "langbot": {
+          "min": "4.12.0"
+        }
+      },
+      "description": {
+        "en_US": "Send Orca commands through the Cursor mailbox.",
+        "zh_Hans": "通过 Cursor 信箱发送 Orca 命令。"
+      },
+      "icon": "assets/icon.svg",
+      "label": {
+        "en_US": "Orca WeCom Command",
+        "zh_Hans": "Orca 企业微信命令"
+      },
+      "name": "OrcaWecomCommand",
+      "repository": "https://langbot.cxmgxj.cn",
+      "version": "0.1.11"
+    },
+    "spec": {
+      "components": {
+        "EventListener": {
+          "fromDirs": [
+            {
+              "path": "components/event_listener/"
+            }
+          ]
+        }
+      },
+      "config": [
+        {
+          "default": "ChenXiangMing",
+          "label": {
+            "en_US": "Allowed sender ids",
+            "zh_Hans": "允许的发送者"
+          },
+          "name": "allowed_senders",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "Default bot",
+            "zh_Hans": "默认助手"
+          },
+          "name": "default_bot",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "Message secret",
+            "zh_Hans": "消息密钥"
+          },
+          "name": "message_secret",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "Cursor API key",
+            "zh_Hans": "Cursor API Key"
+          },
+          "name": "cursor_api_key",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "label": {
+            "en_US": "Treat plain text as ask",
+            "zh_Hans": "把普通句子当成提问"
+          },
+          "name": "plain_as_ask",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "Corp ID",
+            "zh_Hans": "企业 ID"
+          },
+          "name": "corpid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "WeCom app secret",
+            "zh_Hans": "企业微信应用 Secret"
+          },
+          "name": "secret",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "1000009",
+          "label": {
+            "en_US": "WeCom Agent ID",
+            "zh_Hans": "企业微信应用 AgentId"
+          },
+          "name": "agent_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "ChenXiangMing",
+          "label": {
+            "en_US": "WeCom user id",
+            "zh_Hans": "企业微信用户"
+          },
+          "name": "touser",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "message-up",
+          "label": {
+            "en_US": "Upstream mailbox name",
+            "zh_Hans": "上行信箱名称"
+          },
+          "name": "message_up_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": "message-down",
+          "label": {
+            "en_US": "Downstream mailbox name",
+            "zh_Hans": "下行信箱名称"
+          },
+          "name": "message_down_name",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "pages": [],
+      "permissions": {
+        "capabilities": [
+          "bot.message.send",
+          "storage.plugin"
+        ],
+        "workspace_operations": []
+      }
+    }
+  },
+  "components": [
+    "components/event_listener/default.yaml"
+  ]
+}
+{
+  "name": "OrcaWecomApproval",
+  "manifest": {
+    "apiVersion": "v1",
+    "execution": {
+      "python": {
+        "attr": "OrcaWecomApprovalPlugin",
+        "path": "main.py"
+      }
+    },
+    "kind": "Plugin",
+    "metadata": {
+      "author": "cxm",
+      "compatibility": {
+        "langbot": {
+          "min": "4.12.0"
+        }
+      },
+      "description": {
+        "en_US": "Send Orca approval text and WeCom cards, and optionally read the Cursor mailbox.",
+        "zh_Hans": "发送 Orca 文本审批和企业微信审批卡，并可直接读写 Cursor 信箱。"
+      },
+      "icon": "assets/icon.svg",
+      "label": {
+        "en_US": "Orca WeCom Approval",
+        "zh_Hans": "Orca 企业微信审批"
+      },
+      "name": "OrcaWecomApproval",
+      "repository": "https://langbot.cxmgxj.cn",
+      "version": "0.3.7"
+    },
+    "spec": {
+      "components": {
+        "Webhook": {
+          "fromDirs": [
+            {
+              "path": "components/webhooks/"
+            }
+          ]
+        }
+      },
+      "config": [
+        {
+          "default": "",
+          "label": {
+            "en_US": "Corp ID",
+            "zh_Hans": "企业 ID"
+          },
+          "name": "corpid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "Callback Token",
+            "zh_Hans": "回调 Token"
+          },
+          "name": "token",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "EncodingAESKey",
+            "zh_Hans": "EncodingAESKey"
+          },
+          "name": "encoding_aes_key",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "LangBot bot UUID",
+            "zh_Hans": "LangBot 机器人 UUID"
+          },
+          "name": "bot_uuid",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "1000009",
+          "label": {
+            "en_US": "WeCom Agent ID",
+            "zh_Hans": "企业微信应用 AgentId"
+          },
+          "name": "agent_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "LangBot bot webhook URL",
+            "zh_Hans": "LangBot 机器人回调地址"
+          },
+          "name": "forward_url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "WeCom app secret",
+            "zh_Hans": "企业微信应用 Secret"
+          },
+          "name": "secret",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "ChenXiangMing",
+          "label": {
+            "en_US": "WeCom user id",
+            "zh_Hans": "企业微信用户"
+          },
+          "name": "touser",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "Home Assistant bridge token",
+            "zh_Hans": "家庭中枢桥接令牌"
+          },
+          "name": "bridge_token",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": "ha",
+          "label": {
+            "en_US": "Mailbox mode (ha or cursor)",
+            "zh_Hans": "信箱模式（ha 或 cursor）"
+          },
+          "name": "mailbox_mode",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": "",
+          "label": {
+            "en_US": "Cursor API key",
+            "zh_Hans": "Cursor API Key"
+          },
+          "name": "cursor_api_key",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": "orca-up",
+          "label": {
+            "en_US": "Upstream mailbox agent name",
+            "zh_Hans": "上行信箱 Agent 名称"
+          },
+          "name": "orca_up_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": "orca-down",
+          "label": {
+            "en_US": "Downstream mailbox agent name",
+            "zh_Hans": "下行信箱 Agent 名称"
+          },
+          "name": "orca_down_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": true,
+          "description": {
+            "en_US": "When enabled, work hours skip phone approval because you can handle Needs you yourself. Off hours, weekends, and lunch still consume the mailbox and send approvals.",
+            "zh_Hans": "开启后，上班时间不收取决策信、不发手机审批，由你自己处理。非上班时间、午休和周末会取信并发送审批。"
+          },
+          "label": {
+            "en_US": "Only send outside work hours",
+            "zh_Hans": "仅非上班时间发送审批"
+          },
+          "name": "schedule_enabled",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "default": "Asia/Shanghai",
+          "label": {
+            "en_US": "Timezone",
+            "zh_Hans": "时区"
+          },
+          "name": "schedule_timezone",
+          "required": false,
+          "show_if": {
+            "field": "schedule_enabled",
+            "operator": "eq",
+            "value": true
+          },
+          "type": "string"
+        },
+        {
+          "default": "1,2,3,4,5",
+          "description": {
+            "en_US": "Workdays when you handle Needs you yourself. Default 1,2,3,4,5; weekends still send phone approvals.",
+            "zh_Hans": "这些工作日由你自己处理，不发手机审批。默认 1,2,3,4,5，周末仍会发送。"
+          },
+          "label": {
+            "en_US": "Workdays (1=Mon ... 7=Sun)",
+            "zh_Hans": "工作日（1=周一 … 7=周日）"
+          },
+          "name": "schedule_weekdays",
+          "required": false,
+          "show_if": {
+            "field": "schedule_enabled",
+            "operator": "eq",
+            "value": true
+          },
+          "type": "string"
+        },
+        {
+          "default": "09:30-12:00,13:00-18:30",
+          "description": {
+            "en_US": "Comma-separated ranges, for example 09:30-12:00,13:00-18:30.",
+            "zh_Hans": "用逗号分隔，例如 09:30-12:00,13:00-18:30。"
+          },
+          "label": {
+            "en_US": "Work-hour windows",
+            "zh_Hans": "上班时段"
+          },
+          "name": "schedule_windows",
+          "required": false,
+          "show_if": {
+            "field": "schedule_enabled",
+            "operator": "eq",
+            "value": true
+          },
+          "type": "string"
+        }
+      ],
+      "pages": [],
+      "permissions": {
+        "capabilities": [
+          "bot.message.send",
+          "storage.plugin"
+        ],
+        "workspace_operations": []
+      }
+    }
+  },
+  "components": [
+    "components/webhooks/callback.yaml"
+  ]
+}

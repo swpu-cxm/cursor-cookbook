@@ -1,0 +1,71 @@
+# Reconstructed from GET /api/v1/plugins (2026-12-22). Python sources not available via API.
+apiVersion: v1
+kind: Plugin
+execution:
+  python:
+    path: main.py
+    attr: OrcaWecomCommandPlugin
+metadata:
+  author: cxm
+  name: OrcaWecomCommand
+  version: 0.1.11
+  icon: assets/icon.svg
+  label:
+    en_US: Orca WeCom Command
+    zh_Hans: Orca 企业微信命令
+  description:
+    en_US: Send Orca commands through the Cursor mailbox.
+    zh_Hans: 通过 Cursor 信箱发送 Orca 命令。
+  compatibility:
+    langbot:
+      min: 4.12.0
+  repository: https://langbot.cxmgxj.cn
+spec:
+  components:
+    EventListener:
+      fromDirs:
+        - path: components/event_listener/
+  config:
+    - name: allowed_senders
+      type: string
+      required: true
+      default: ChenXiangMing
+    - name: default_bot
+      type: string
+      required: false
+    - name: message_secret
+      type: string
+      required: true
+    - name: cursor_api_key
+      type: string
+      required: true
+    - name: plain_as_ask
+      type: boolean
+      required: false
+      default: false
+    - name: corpid
+      type: string
+      required: true
+    - name: secret
+      type: string
+      required: true
+    - name: agent_id
+      type: string
+      required: true
+      default: "1000009"
+    - name: touser
+      type: string
+      required: true
+      default: ChenXiangMing
+    - name: message_up_name
+      type: string
+      required: false
+      default: message-up
+    - name: message_down_name
+      type: string
+      required: false
+      default: message-down
+  permissions:
+    capabilities:
+      - bot.message.send
+      - storage.plugin
