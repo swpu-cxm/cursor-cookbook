@@ -1,0 +1,8 @@
+Expected on LangBot host (not downloaded):
+main.py
+bridge_runtime.py
+components/webhooks/callback.py
+Downloaded in this workspace:
+manifest.yaml
+components/webhooks/callback.yaml
+assets/icon.svg

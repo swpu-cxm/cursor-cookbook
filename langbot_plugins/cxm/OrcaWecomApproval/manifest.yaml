@@ -1,0 +1,92 @@
+# Reconstructed from GET /api/v1/plugins (2026-12-22). Python sources not available via API.
+apiVersion: v1
+kind: Plugin
+execution:
+  python:
+    path: main.py
+    attr: OrcaWecomApprovalPlugin
+metadata:
+  author: cxm
+  name: OrcaWecomApproval
+  version: 0.3.7
+  icon: assets/icon.svg
+  label:
+    en_US: Orca WeCom Approval
+    zh_Hans: Orca 企业微信审批
+  description:
+    en_US: Send Orca approval text and WeCom cards, and optionally read the Cursor mailbox.
+    zh_Hans: 发送 Orca 文本审批和企业微信审批卡，并可直接读写 Cursor 信箱。
+  compatibility:
+    langbot:
+      min: 4.12.0
+  repository: https://langbot.cxmgxj.cn
+spec:
+  components:
+    Webhook:
+      fromDirs:
+        - path: components/webhooks/
+  config:
+    - name: corpid
+      type: string
+      required: true
+    - name: token
+      type: string
+      required: true
+    - name: encoding_aes_key
+      type: string
+      required: true
+    - name: bot_uuid
+      type: string
+      required: true
+    - name: agent_id
+      type: string
+      required: true
+      default: "1000009"
+    - name: forward_url
+      type: string
+      required: true
+    - name: secret
+      type: string
+      required: true
+    - name: touser
+      type: string
+      required: true
+      default: ChenXiangMing
+    - name: bridge_token
+      type: string
+      required: true
+    - name: mailbox_mode
+      type: string
+      required: false
+      default: ha
+    - name: cursor_api_key
+      type: string
+      required: false
+    - name: orca_up_name
+      type: string
+      required: false
+      default: orca-up
+    - name: orca_down_name
+      type: string
+      required: false
+      default: orca-down
+    - name: schedule_enabled
+      type: boolean
+      required: false
+      default: true
+    - name: schedule_timezone
+      type: string
+      required: false
+      default: Asia/Shanghai
+    - name: schedule_weekdays
+      type: string
+      required: false
+      default: "1,2,3,4,5"
+    - name: schedule_windows
+      type: string
+      required: false
+      default: "09:30-12:00,13:00-18:30"
+  permissions:
+    capabilities:
+      - bot.message.send
+      - storage.plugin

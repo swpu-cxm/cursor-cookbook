@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Webhook
+execution:
+  python:
+    path: callback.py
+    attr: WecomCallback
+metadata:
+  name: callback
+  label:
+    en_US: WeCom callback
+    zh_Hans: 企业微信回调
+  description:
+    en_US: Receive WeCom app callbacks, update approval cards, and forward chat messages.
+    zh_Hans: 接收企业微信应用回调，更新审批卡，并转发普通聊天消息。
+spec: {}

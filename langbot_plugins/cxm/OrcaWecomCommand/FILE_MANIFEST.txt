@@ -1,0 +1,8 @@
+Expected on LangBot host (not downloaded):
+main.py
+command_runtime.py
+components/event_listener/default.py
+Downloaded in this workspace:
+manifest.yaml
+components/event_listener/default.yaml
+assets/icon.svg
